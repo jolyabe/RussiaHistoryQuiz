@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RussiaHistoryQuiz.SurveyPage"
+             Title="Лента времени"
+             BackgroundColor="{StaticResource Paper}">
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*">
+        <Grid x:Name="AtlasLayout" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"
+              RowDefinitions="Auto,*,Auto" ColumnDefinitions="256,*">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup>
+                    <VisualState Name="Compact">
+                        <VisualState.StateTriggers>
+                            <AdaptiveTrigger MinWindowWidth="0" />
+                        </VisualState.StateTriggers>
+                        <VisualState.Setters>
+                            <Setter TargetName="Rail" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="Rail" Property="Grid.RowSpan" Value="1" />
+                            <Setter TargetName="RailContents" Property="VerticalStackLayout.Padding" Value="16,12" />
+                            <Setter TargetName="Questions" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="Questions" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="Questions" Property="Grid.Row" Value="1" />
+                            <Setter TargetName="Questions" Property="Grid.RowSpan" Value="1" />
+                            <Setter TargetName="Footer" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="Footer" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="DesktopNav" Property="IsVisible" Value="False" />
+                            <Setter TargetName="MobileNav" Property="IsVisible" Value="True" />
+                            <Setter TargetName="ReadingArea" Property="VerticalStackLayout.Padding" Value="18,22,18,24" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState Name="Wide">
+                        <VisualState.StateTriggers>
+                            <AdaptiveTrigger MinWindowWidth="790" />
+                        </VisualState.StateTriggers>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+
+            <ScrollView x:Name="Rail" Grid.Row="0" Grid.Column="0" Grid.RowSpan="3"
+                        BackgroundColor="{StaticResource Rail}" VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout x:Name="RailContents" Padding="22,28" Spacing="22">
+                    <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Grid.Row="0" Grid.Column="0" Source="history_cover.png" Aspect="AspectFill"
+                               HeightRequest="36" WidthRequest="36" VerticalOptions="Center" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="Лента времени" FontSize="20"
+                               FontAttributes="Bold" TextColor="White" VerticalOptions="Center" />
+                    </Grid>
+                    <VerticalStackLayout x:Name="DesktopNav" Spacing="8">
+                        <Label Text="Эпохи" FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource RailMuted}" Margin="8,0,0,4" />
+                        <Button x:Name="RusNav" Text="Древняя Русь и Смута" Style="{StaticResource RailTab}"
+                                Clicked="SelectRus" />
+                        <Button x:Name="EmpireNav" Text="Российская империя" Style="{StaticResource RailTab}"
+                                Clicked="SelectEmpire" />
+                        <Button x:Name="SpaceNav" Text="Космическая эпоха" Style="{StaticResource RailTab}"
+                                Clicked="SelectSpace" />
+                    </VerticalStackLayout>
+                    <Grid x:Name="MobileNav" RowDefinitions="Auto" ColumnDefinitions="*,*,*" ColumnSpacing="4" IsVisible="False">
+                        <Button x:Name="RusCompact" Grid.Row="0" Grid.Column="0" Text="Русь и Смута"
+                                Style="{StaticResource RailTab}" Clicked="SelectRus" />
+                        <Button x:Name="EmpireCompact" Grid.Row="0" Grid.Column="1" Text="Империя"
+                                Style="{StaticResource RailTab}" Clicked="SelectEmpire" />
+                        <Button x:Name="SpaceCompact" Grid.Row="0" Grid.Column="2" Text="Космос"
+                                Style="{StaticResource RailTab}" Clicked="SelectSpace" />
+                    </Grid>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <ScrollView x:Name="Questions" Grid.Row="0" Grid.Column="1" Grid.RowSpan="2">
+                <VerticalStackLayout x:Name="ReadingArea" Padding="42,34,42,26" Spacing="26" MaximumWidthRequest="840">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Участник" Style="{StaticResource Eyebrow}" />
+                        <Entry x:Name="VisitorName" Placeholder="Ваше имя *" Keyboard="Text" MaxLength="50"
+                               MaximumWidthRequest="440" HorizontalOptions="Start" MinimumWidthRequest="230"
+                               SemanticProperties.Description="Имя участника, обязательное поле" />
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Rule}" />
+
+                    <VerticalStackLayout x:Name="RusPanel" Spacing="18">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Древняя Русь и Смута" FontSize="32" FontAttributes="Bold"
+                                   TextColor="{StaticResource Ink}" />
+                            <Label Text="Вопросы 1 и 2 из 6" Style="{StaticResource CaptionText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Кто возглавлял русское войско в Ледовом побоище?" Style="{StaticResource Prompt}" />
+                            <Border Style="{StaticResource InputFrame}">
+                                <Grid RowDefinitions="Auto" ColumnDefinitions="*">
+                                    <Picker x:Name="BattleLeader" Grid.Row="0" Grid.Column="0" Title="Выберите князя"
+                                            SemanticProperties.Hint="Открывает список ответов">
+                                        <Picker.Items>
+                                            <x:String>Дмитрий Донской</x:String>
+                                            <x:String>Александр Невский</x:String>
+                                            <x:String>Ярослав Мудрый</x:String>
+                                        </Picker.Items>
+                                    </Picker>
+                                    <Path Grid.Row="0" Grid.Column="0" Data="M 1,1 L 7,7 L 13,1"
+                                          Stroke="{StaticResource Action}" StrokeThickness="2"
+                                          HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,14,0"
+                                          InputTransparent="True" IsVisible="{OnPlatform Default=True, WinUI=False}" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Кто руководил Вторым народным ополчением?" Style="{StaticResource Prompt}" />
+                            <Label Text="Отметьте все подходящие варианты." Style="{StaticResource CaptionText}" />
+                            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="42,*" ColumnSpacing="4">
+                                <CheckBox x:Name="MininChoice" Grid.Row="0" Grid.Column="0" IsChecked="False"
+                                          Color="{StaticResource Action}" SemanticProperties.Description="Кузьма Минин" />
+                                <Label Grid.Row="0" Grid.Column="1" Text="Кузьма Минин" VerticalOptions="Center" />
+                                <CheckBox x:Name="SusaninChoice" Grid.Row="1" Grid.Column="0" IsChecked="False"
+                                          Color="{StaticResource Action}" SemanticProperties.Description="Иван Сусанин" />
+                                <Label Grid.Row="1" Grid.Column="1" Text="Иван Сусанин" VerticalOptions="Center" />
+                                <CheckBox x:Name="PozharskyChoice" Grid.Row="2" Grid.Column="0" IsChecked="False"
+                                          Color="{StaticResource Action}" SemanticProperties.Description="Дмитрий Пожарский" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="Дмитрий Пожарский" VerticalOptions="Center" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout x:Name="EmpirePanel" Spacing="18" IsVisible="False">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Российская империя" Style="{StaticResource SectionTitle}" />
+                            <Label Text="Вопросы 3 и 4 из 6" Style="{StaticResource CaptionText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Кто первым принял титул императора Всероссийского?" Style="{StaticResource Prompt}" />
+                            <VerticalStackLayout x:Name="EmperorOptions" Spacing="2">
+                                <RadioButton Content="Александр I" GroupName="FirstEmperor" Value="Александр I" />
+                                <RadioButton Content="Николай I" GroupName="FirstEmperor" Value="Николай I" />
+                                <RadioButton Content="Пётр I" GroupName="FirstEmperor" Value="Пётр I" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="В каком году отменили крепостное право? *" Style="{StaticResource Prompt}" />
+                            <Entry x:Name="ReformYear" Placeholder="Год, четыре цифры" Keyboard="Numeric" MaxLength="4"
+                                   MaximumWidthRequest="440" HorizontalOptions="Start" MinimumWidthRequest="230"
+                                   SemanticProperties.Description="Год отмены крепостного права, обязательное поле" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout x:Name="SpacePanel" Spacing="18" IsVisible="False">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Космическая эпоха" Style="{StaticResource SectionTitle}" />
+                            <Label Text="Вопросы 5 и 6 из 6" Style="{StaticResource CaptionText}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Когда состоялся первый полёт человека в космос?" Style="{StaticResource Prompt}" />
+                            <DatePicker x:Name="FirstFlight" Format="dd.MM.yyyy" Date="1961-01-01"
+                                        MinimumDate="1955-01-01" MaximumDate="1970-12-31"
+                                        HorizontalOptions="Start"
+                                        SemanticProperties.Description="Дата первого полёта человека в космос" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Сколько человек было в экипаже «Восхода-1»?" Style="{StaticResource Prompt}" />
+                            <HorizontalStackLayout Spacing="12">
+                                <Border Style="{StaticResource InputFrame}" Padding="12,7"
+                                        MinimumWidthRequest="48" VerticalOptions="Center">
+                                    <Label Text="{Binding Source={x:Reference CrewSize}, Path=Value, Mode=OneWay, StringFormat='{0:0}'}"
+                                           HorizontalTextAlignment="Center" FontSize="20" FontAttributes="Bold" />
+                                </Border>
+                                <Stepper x:Name="CrewSize" Minimum="1" Maximum="5" Value="1" Increment="1"
+                                         MinimumWidthRequest="100" MinimumHeightRequest="44" VerticalOptions="Center"
+                                         SemanticProperties.Description="Число человек в экипаже" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Rule}" />
+                    <VerticalStackLayout Spacing="8">
+                        <Grid RowDefinitions="Auto" ColumnDefinitions="68,*" ColumnSpacing="10">
+                            <Switch x:Name="IncludeNote" Grid.Row="0" Grid.Column="0" IsToggled="False"
+                                    OnColor="{StaticResource Action}" HorizontalOptions="Start"
+                                    SemanticProperties.Description="Добавить заметку к ответам" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="Добавить заметку к ответам"
+                                   Style="{StaticResource CaptionText}" VerticalOptions="Center" />
+                        </Grid>
+                        <Editor x:Name="VisitorNote" Placeholder="Какую эпоху вы бы изучили подробнее?"
+                                AutoSize="TextChanges" MaxLength="300" MinimumHeightRequest="80"
+                                IsVisible="{Binding Source={x:Reference IncludeNote}, Path=IsToggled, Mode=OneWay}" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Grid x:Name="Footer" Grid.Row="2" Grid.Column="1" RowDefinitions="1,Auto,Auto"
+                  ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="8" Padding="18,0,18,12"
+                  BackgroundColor="{StaticResource Paper}">
+                <BoxView Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Color="{StaticResource Rule}" />
+                <Label x:Name="FormMessage" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                       TextColor="{StaticResource ErrorInk}" FontSize="13" IsVisible="False" />
+                <Button x:Name="ResultButton" Grid.Row="2" Grid.Column="0" Text="Показать результат"
+                        Style="{StaticResource PrimaryAction}" Clicked="ShowReport" />
+                <Button Grid.Row="2" Grid.Column="1" Text="Очистить"
+                        Style="{StaticResource SecondaryAction}" Clicked="ResetSurvey" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

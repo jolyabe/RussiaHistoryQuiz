@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Color x:Key="Paper">#F5F7FA</Color>
+    <Color x:Key="Sheet">#FFFFFF</Color>
+    <Color x:Key="Rail">#162B3C</Color>
+    <Color x:Key="RailMuted">#D4E1E9</Color>
+    <Color x:Key="Ink">#15283A</Color>
+    <Color x:Key="Caption">#4D6172</Color>
+    <Color x:Key="Rule">#CCD7E0</Color>
+    <Color x:Key="Accent">#BEE8E5</Color>
+    <Color x:Key="SelectedInk">#14383B</Color>
+    <Color x:Key="Action">#21636A</Color>
+    <Color x:Key="ErrorInk">#982F34</Color>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style x:Key="Eyebrow" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Action}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="SectionTitle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="Prompt" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+    <Style x:Key="CaptionText" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource Caption}" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style x:Key="InputFrame" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource Sheet}" />
+        <Setter Property="Stroke" Value="{StaticResource Rule}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+        <Setter Property="Padding" Value="8,4" />
+    </Style>
+    <Style TargetType="Entry">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource Caption}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Sheet}" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+    <Style TargetType="Editor">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource Caption}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Sheet}" />
+    </Style>
+    <Style TargetType="Picker">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="TitleColor" Value="{StaticResource Caption}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+    <Style TargetType="RadioButton">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style TargetType="DatePicker">
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource Sheet}" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+    </Style>
+    <Style x:Key="PrimaryAction" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Action}" />
+        <Setter Property="TextColor" Value="{StaticResource Sheet}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="MinimumHeightRequest" Value="46" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <Style x:Key="SecondaryAction" TargetType="Button" BasedOn="{StaticResource PrimaryAction}">
+        <Setter Property="BackgroundColor" Value="{StaticResource Sheet}" />
+        <Setter Property="TextColor" Value="{StaticResource Ink}" />
+        <Setter Property="BorderColor" Value="{StaticResource Rule}" />
+        <Setter Property="BorderWidth" Value="1" />
+    </Style>
+    <Style x:Key="RailTab" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Rail}" />
+        <Setter Property="TextColor" Value="{StaticResource RailMuted}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Padding" Value="7,6" />
+    </Style>
+</ResourceDictionary>
